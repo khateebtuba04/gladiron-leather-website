@@ -1,0 +1,110 @@
+.gladiron-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* Space between icon and text */
+    color: inherit;
+    /* Inherit color from navbar */
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 50px;
+    /* Adjust based on navbar height */
+    height: 60px;
+    color: var(--color-white);
+    /* Default to white */
+    transition: color 0.3s ease;
+}
+
+/* Specific SVG styling for better helmet shape */
+.logo-icon svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.logo-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1;
+}
+
+.logo-main {
+    font-family: 'Playfair Display', serif;
+    /* Font from your reference */
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin: 0;
+    color: var(--color-white);
+    text-transform: uppercase;
+}
+
+.logo-sub-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Space around lines */
+    width: 100%;
+    margin-top: 4px;
+    /* Space below main text */
+}
+
+.logo-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    /* Wide spacing */
+    font-weight: 600;
+    color: var(--color-secondary);
+    /* Gold color */
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.logo-line {
+    flex-grow: 1;
+    /* Expand lines to fill */
+    height: 1px;
+    background-color: var(--color-secondary);
+    opacity: 0.7;
+}
+
+/* Scrolled State Overrides (if navbar becomes light) */
+/* Scrolled State Overrides (Removed for Dark Mode - Keep Logo White) */
+/* 
+.navbar.scrolled .logo-icon,
+.navbar.scrolled .logo-main {
+    color: var(--color-black);
+}
+
+.navbar.scrolled .logo-icon img {
+    filter: invert(1);
+} 
+*/
+
+/* Hover Effect */
+.gladiron-logo:hover .logo-icon {
+    transform: scale(1.05);
+    /* Subtle grow */
+    color: var(--color-secondary);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .logo-icon {
+        width: 35px;
+        height: 42px;
+    }
+
+    .logo-main {
+        font-size: 1.5rem;
+    }
+
+    .logo-sub {
+        font-size: 0.5rem;
+        letter-spacing: 0.3em;
+    }
+}

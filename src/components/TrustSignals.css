@@ -1,0 +1,233 @@
+/* TrustSignals.css */
+.trust-signals {
+    background-color: var(--color-black);
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Matching Aurelia "Highlight Grid" style */
+.trust-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: center;
+}
+
+.trust-item {
+    display: flex;
+    flex-direction: column;
+    /* Or row if preferred */
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-main);
+}
+
+.trust-icon {
+    color: var(--color-secondary);
+    margin-bottom: 5px;
+    transition: transform 0.3s ease;
+}
+
+.trust-item:hover .trust-icon {
+    transform: translateY(-3px);
+}
+
+.trust-title {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-white);
+    font-weight: 500;
+    margin: 0;
+}
+
+.trust-desc {
+    display: none;
+    /* Hidden for cleaner bar look, or keep if grid */
+}
+
+@media (max-width: 768px) {
+    .trust-grid {
+        gap: 30px;
+    }
+
+    .trust-item {
+        flex: 1 1 40%;
+        /* 2 per row on mobile */
+    }
+}
+
+/* Pillars of Quality (formerly TrustSignals.css) */
+.pillars-section {
+    padding: 2rem 0;
+    /* Reduced padding further */
+    background-color: var(--color-black);
+    position: relative;
+    overflow: hidden;
+}
+
+.pillars-section .section-header {
+    margin-bottom: 2rem;
+    /* Reduced from 3rem */
+}
+
+.pillars-container {
+    display: flex;
+    gap: 15px;
+    height: 300px;
+    /* Reduced height further (was 400px) */
+    width: 100%;
+}
+
+.pillar-card {
+    flex: 1;
+    /* Default collapsed state */
+    position: relative;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    background: linear-gradient(145deg, #111111, #0a0a0a);
+    /* Sleek dark gradient */
+    transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    /* Smooth expansion */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Center content vertically */
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pillar-card:hover,
+.pillar-card.active {
+    flex: 3;
+    /* Expanded state */
+    border-color: var(--color-secondary);
+}
+
+.pillar-content {
+    position: relative;
+    z-index: 2;
+    transform: translateY(10px);
+    transition: transform 0.4s ease;
+}
+
+.pillar-card.active .pillar-content {
+    transform: translateY(0);
+}
+
+.pillar-icon-wrapper {
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+    background: transparent;
+    /* Remove blur bg since no image */
+    width: fit-content;
+    padding: 0;
+}
+
+.pillar-icon-wrapper svg {
+    width: 32px;
+    height: 32px;
+}
+
+.pillar-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--color-white);
+    margin-bottom: 0.2rem;
+    white-space: nowrap;
+    /* Prevent breaking in collapsed state */
+}
+
+.pillar-subtitle {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-secondary);
+    margin-top: 5px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.4s ease 0.1s;
+}
+
+.pillar-card.active .pillar-subtitle {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.pillar-desc-wrapper {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.pillar-card.active .pillar-desc-wrapper {
+    max-height: 180px;
+    /* Increased height for larger text */
+}
+
+.pillar-desc {
+    color: #ddd;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin-top: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.4s ease 0.2s;
+}
+
+.pillar-card.active .pillar-desc {
+    opacity: 1;
+}
+
+@media (max-width: 968px) {
+    .pillars-container {
+        flex-direction: column;
+        height: auto;
+        gap: 1rem;
+    }
+
+    .pillar-card {
+        height: auto;
+        /* Allow growth */
+        min-height: 180px;
+        flex: none;
+        width: 100%;
+        margin-bottom: 0;
+        padding: 1.5rem;
+    }
+
+    .pillar-card.active {
+        flex: none;
+    }
+
+    .pillar-desc-wrapper {
+        max-height: none;
+        /* Never hide text on mobile */
+        margin-top: 1rem;
+    }
+
+    .pillar-desc {
+        opacity: 1;
+        font-size: 1rem;
+        color: #e0e0e0;
+        /* High contrast */
+    }
+
+    .pillar-subtitle {
+        opacity: 1;
+        transform: none;
+        display: block;
+        margin-top: 0.2rem;
+    }
+
+    .pillar-title {
+        white-space: normal;
+        /* Allow wrapping */
+        font-size: 1.4rem;
+    }
+}

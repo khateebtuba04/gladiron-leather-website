@@ -1,0 +1,175 @@
+.hero {
+    height: 90vh;
+    background-color: #f4f4f4;
+    /* Placeholder for a real hero image */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://placehold.co/1920x1080/2a2a2a/ffffff?text=Luxury+Leather');
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 3rem;
+    /* Removed white background for cleaner overlay look */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    color: white;
+}
+
+.hero p {
+    font-size: 1.4rem;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.hero .btn-primary {
+    background-color: white;
+    color: black;
+    border-color: white;
+    padding: 1.2rem 3rem;
+    font-size: 1rem;
+}
+
+.hero .btn-primary:hover {
+    background-color: transparent;
+    color: white;
+}
+
+.section-padding {
+    padding: 8rem 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+    letter-spacing: 3px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--color-black);
+    margin: 1rem auto 0;
+}
+
+.brand-story-home {
+    background-color: #fafafa;
+}
+
+.story-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.story-divider {
+    width: 1px;
+    height: 60px;
+    background: var(--color-black);
+    margin: 2rem auto;
+}
+
+.story-content h2 {
+    letter-spacing: 3px;
+}
+
+.story-content p {
+    margin-bottom: 3rem;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--color-text-light);
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .section-padding {
+        padding: 5rem 0;
+    }
+}
+
+/* Collection Section Specifics */
+.collection-section {
+    background: linear-gradient(180deg, var(--color-primary) 0%, #0f0f0f 100%);
+    position: relative;
+    padding-bottom: 8rem;
+}
+
+.collection-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-secondary-light), transparent);
+    opacity: 0.3;
+}
+
+.view-all-btn-container {
+    margin-top: 4rem;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-view-all {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-white);
+    border-bottom: 1px solid var(--color-secondary);
+    padding-bottom: 5px;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.btn-view-all:hover {
+    color: var(--color-secondary);
+    letter-spacing: 2px;
+}
+
+/* Product Grid Layout - 4 Columns for Gallery Look */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    /* Increased gap for elegance */
+    margin-top: 3rem;
+}
+
+@media (max-width: 1200px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}

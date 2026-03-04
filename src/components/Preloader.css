@@ -1,0 +1,92 @@
+/* Preloader.css */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.preloader.fade-out {
+    transform: translateY(-100%);
+}
+
+.preloader-logo {
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.preloader-logo.active {
+    transform: scale(1.5);
+    opacity: 1;
+}
+
+/* Override Logo color for preloader if needed */
+.preloader .logo-icon {
+    color: var(--color-secondary);
+    filter: drop-shadow(0 0 20px rgba(201, 162, 39, 0.3));
+}
+
+.preloader .logo-main {
+    color: white;
+}
+
+.preloader-text {
+    margin-top: 2rem;
+    overflow: hidden;
+    display: flex;
+    gap: 10px;
+}
+
+.preloader-text span {
+    color: var(--color-secondary);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: revealLetter 0.5s forwards;
+}
+
+.preloader-text span:nth-child(1) {
+    animation-delay: 0.5s;
+}
+
+.preloader-text span:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.preloader-text span:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+.preloader-text span:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.preloader-text span:nth-child(5) {
+    animation-delay: 0.9s;
+}
+
+.preloader-text span:nth-child(6) {
+    animation-delay: 1.0s;
+}
+
+.preloader-text span:nth-child(7) {
+    animation-delay: 1.1s;
+}
+
+@keyframes revealLetter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
